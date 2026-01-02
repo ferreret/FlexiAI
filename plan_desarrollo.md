@@ -75,28 +75,28 @@ Definir las entidades principales del dominio: Lotes, Documentos, Configuracione
 
 ### Tareas
 
-- [ ] **2.1** Crear entidad `Batch` (Lote)
+- [x] **2.1** Crear entidad `Batch` (Lote)
   - Propiedades: Id, Nombre, FechaCreación, Estado, Documentos, Metadatos
-- [ ] **2.2** Crear entidad `Document` (Documento)
+- [x] **2.2** Crear entidad `Document` (Documento)
   - Propiedades: Id, Nombre, Tipo (PDF/JPG/TIFF), Ruta, Estado, Metadatos, ResultadosPasos
-- [ ] **2.3** Crear enumeración `BatchStatus`
+- [x] **2.3** Crear enumeración `BatchStatus`
   - Valores: Pendiente, EnProceso, Completado, Error, Pausado
-- [ ] **2.4** Crear enumeración `DocumentStatus`
+- [x] **2.4** Crear enumeración `DocumentStatus`
   - Valores: Pendiente, EnProceso, Completado, Error, Omitido
-- [ ] **2.5** Crear entidad `Configuration` (Configuración de Pipeline)
+- [x] **2.5** Crear entidad `Configuration` (Configuración de Pipeline)
   - Propiedades: Id, Nombre, Descripción, Steps (Lista ordenada), FechaModificación
-- [ ] **2.6** Crear entidad `PipelineStep`
+- [x] **2.6** Crear entidad `PipelineStep`
   - Propiedades: Id, Orden, ModuleId, NombrePaso, Configuración (JSON), ScriptPreExecute
-- [ ] **2.7** Crear entidad `StepResult`
+- [x] **2.7** Crear entidad `StepResult`
   - Propiedades: StepId, FechaEjecución, Estado, Datos, Errores
-- [ ] **2.8** Crear clase `Metadata` (diccionario tipado para metadatos)
-- [ ] **2.9** Implementar serialización JSON con System.Text.Json
-- [ ] **2.10** Crear tests unitarios para las entidades
+- [x] **2.8** Crear clase `Metadata` (diccionario tipado para metadatos)
+- [x] **2.9** Implementar serialización JSON con System.Text.Json
+- [x] **2.10** Crear tests unitarios para las entidades
 
 ### Verificación
-- [ ] Las entidades se serializan/deserializan correctamente a JSON
-- [ ] Los tests unitarios pasan
-- [ ] Las relaciones entre entidades son coherentes
+- [x] Las entidades se serializan/deserializan correctamente a JSON
+- [x] Los tests unitarios pasan
+- [x] Las relaciones entre entidades son coherentes
 
 ---
 

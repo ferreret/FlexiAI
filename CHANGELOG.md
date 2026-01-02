@@ -4,6 +4,20 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) y este proyecto se adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0-fase02] - 2026-01-02
+
+### Añadido
+- **Modelo de Datos Core**: Definición de las entidades fundamentales en `FlexiAI.Abstractions`.
+    - `Batch`: Entidad para la gestión de lotes de trabajo.
+    - `Document`: Representación de documentos individuales con seguimiento de estado.
+    - `Metadata`: Clase envolvente para metadatos dinámicos con soporte para tipado fuerte.
+    - `Configuration`: Modelo para la configuración de flujos de procesamiento (pipelines).
+    - `PipelineStep`: Definición de pasos individuales dentro de una configuración.
+    - `StepResult`: Registro de resultados detallados por cada paso ejecutado.
+- **Enumerados de Estado**: `BatchStatus` y `DocumentStatus` para un control preciso del ciclo de vida del procesamiento.
+- **Soporte JSON**: Implementación de `JsonDefaults` y robustez en `Metadata.GetValue<T>` para manejar `JsonElement` durante la deserialización.
+- **Tests de Modelo**: Suite de pruebas unitarias que verifican la integridad de las relaciones y la correcta persistencia en formato JSON.
+
 ## [0.1.0-fase01] - 2026-01-02
 
 ### Añadido
