@@ -4,6 +4,17 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) y este proyecto se adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0-fase04] - 2026-01-02
+
+### Añadido
+- **Arquitectura de Plugins**: Implementación de un sistema modular para el procesamiento de documentos.
+    - Interfaz `IProcessModule` y clase base `ProcessModuleBase` en `Abstractions`.
+    - Atributo `ExportModuleAttribute` para el descubrimiento automático de componentes.
+    - `IModuleContext` para proporcionar datos y servicios (Logger) a los módulos durante la ejecución.
+- **Sistema de Descubrimiento (PluginLoader)**: Mecanismo basado en reflexión capaz de cargar módulos tanto integrados en el core como desde assemblies (.dll) externos.
+- **Registro Centralizado (ModuleRegistry)**: Gestor encargado de inventariar los módulos disponibles, sus tipos y categorías.
+- **Infraestructura de Pruebas**: Añadido soporte para `Moq` y creación de `MockModule` para validar el ciclo de vida de los plugins.
+
 ## [0.3.0-fase03] - 2026-01-02
 
 ### Añadido
