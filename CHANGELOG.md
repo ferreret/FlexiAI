@@ -4,6 +4,15 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) y este proyecto se adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0-fase07] - 2026-01-02
+
+### Añadido
+- **Base de Interfaz de Usuario (WPF)**: Lanzamiento oficial de la capa visual del proyecto.
+    - Integración de **Material Design In XAML** con un tema oscuro moderno y paleta `DeepPurple`.
+    - Adopción del patrón **MVVM** mediante el uso de `CommunityToolkit.Mvvm`.
+    - Configuración de **Inyección de Dependencias** en `App.xaml.cs` utilizando `Microsoft.Extensions.Hosting` para desacoplar servicios y vistas.
+    - Estructura de navegación base y barra de estado vinculada al `MainViewModel`.
+
 ## [0.6.0-fase06] - 2026-01-02
 
 ### Añadido

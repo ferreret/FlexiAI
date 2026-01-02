@@ -3,10 +3,49 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:FlexiAI.App"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:viewmodels="clr-namespace:FlexiAI.App.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="{Binding Title}" Height="600" Width="1000"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="14"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/Roboto/#Roboto">
+    
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
+        <!-- Cabecera -->
+        <materialDesign:ColorZone Grid.Row="0" Mode="PrimaryMid" Padding="16" materialDesign:ElevationAssist.Elevation="Dp4">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="Robot" Width="24" Height="24" VerticalAlignment="Center" />
+                    <TextBlock Margin="16,0,0,0" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Text="{Binding Title}" />
+                </StackPanel>
+            </DockPanel>
+        </materialDesign:ColorZone>
+
+        <!-- Contenido -->
+        <Grid Grid.Row="1">
+            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" 
+                       Style="{StaticResource MaterialDesignHeadline4TextBlock}" 
+                       Text="Bienvenido a FlexiAI" Opacity="0.5" />
+        </Grid>
+
+        <!-- Barra de Estado -->
+        <materialDesign:ColorZone Grid.Row="2" Mode="PrimaryLight" Padding="8">
+            <StatusBar Background="Transparent">
+                <StatusBarItem>
+                    <TextBlock Text="{Binding StatusMessage}" />
+                </StatusBarItem>
+            </StatusBar>
+        </materialDesign:ColorZone>
     </Grid>
 </Window>
