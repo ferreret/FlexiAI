@@ -4,6 +4,17 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) y este proyecto se adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0-fase03] - 2026-01-02
+
+### Añadido
+- **Sistema de Repositorios**: Implementación del patrón Repository para el acceso a datos.
+    - Interfaces `IConfigurationRepository`, `IBatchRepository` y `IDocumentRepository` en `Abstractions`.
+    - Implementaciones `FileSystem` para almacenamiento local/red de configuraciones, lotes y binarios de documentos.
+    - Implementaciones `Http` mediante `HttpClient` para integración con APIs remotas.
+- **RepositoryFactory**: Sistema de factoría para conmutar dinámicamente entre almacenamiento local y remoto.
+- **Inyección de Dependencias**: Configuración de `IServiceCollection` para la capa de infraestructura.
+- **Tests de Integración**: Suite `FileSystemRepositoryTests.cs` validando el ciclo de vida completo de persistencia en disco.
+
 ## [0.2.0-fase02] - 2026-01-02
 
 ### Añadido

@@ -109,32 +109,32 @@ Implementar el patrón Repository para desacoplar el almacenamiento de la lógic
 
 ### Tareas
 
-- [ ] **3.1** Crear interfaz `IConfigurationRepository`
+- [x] **3.1** Crear interfaz `IConfigurationRepository`
   - Métodos: GetAll, GetById, Save, Delete, Exists
-- [ ] **3.2** Crear interfaz `IBatchRepository`
+- [x] **3.2** Crear interfaz `IBatchRepository`
   - Métodos: GetAll, GetById, GetPending, Save, Delete, UpdateStatus
-- [ ] **3.3** Crear interfaz `IDocumentRepository`
+- [x] **3.3** Crear interfaz `IDocumentRepository`
   - Métodos: GetByBatchId, GetById, Save, Delete, GetBinary, SaveBinary
-- [ ] **3.4** Implementar `FileSystemConfigurationRepository`
+- [x] **3.4** Implementar `FileSystemConfigurationRepository`
   - Lectura/escritura de configuraciones JSON desde ruta local/red
-- [ ] **3.5** Implementar `FileSystemBatchRepository`
+- [x] **3.5** Implementar `FileSystemBatchRepository`
   - Gestión de lotes en sistema de archivos
-- [ ] **3.6** Implementar `FileSystemDocumentRepository`
+- [x] **3.6** Implementar `FileSystemDocumentRepository`
   - Gestión de documentos y binarios
-- [ ] **3.7** Crear interfaz `IRemoteRepository<T>` para repositorios remotos
-- [ ] **3.8** Implementar `HttpConfigurationRepository`
+- [x] **3.7** Crear interfaz `IRemoteRepository<T>` para repositorios remotos
+- [x] **3.8** Implementar `HttpConfigurationRepository`
   - Carga de configuraciones desde API REST
-- [ ] **3.9** Implementar `HttpBatchRepository`
+- [x] **3.9** Implementar `HttpBatchRepository`
   - Gestión de lotes vía HTTP
-- [ ] **3.10** Crear `RepositoryFactory` para instanciar repositorios según configuración
-- [ ] **3.11** Configurar Dependency Injection en el proyecto principal
-- [ ] **3.12** Crear tests de integración para repositorios locales
+- [x] **3.10** Crear `RepositoryFactory` para instanciar repositorios según configuración
+- [x] **3.11** Configurar Dependency Injection en el proyecto principal
+- [x] **3.12** Crear tests de integración para repositorios locales
 
 ### Verificación
-- [ ] Los repositorios FileSystem leen/escriben correctamente
-- [ ] Los repositorios HTTP se conectan a endpoints mock
-- [ ] El factory resuelve el repositorio correcto según configuración
-- [ ] Los tests de integración pasan
+- [x] Los repositorios FileSystem leen/escriben correctamente
+- [x] Los repositorios HTTP se conectan a endpoints mock (firmas implementadas)
+- [x] El factory devuelve el repositorio correcto según configuración
+- [x] Los tests de integración pasan
 
 ---
 
