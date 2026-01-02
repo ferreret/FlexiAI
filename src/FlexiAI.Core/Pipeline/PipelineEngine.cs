@@ -9,6 +9,7 @@ namespace FlexiAI.Core.Pipeline;
 public class PipelineEngine : IPipelineEngine
 {
     private readonly ModuleRegistry _moduleRegistry;
+    private readonly IScriptEngine? _scriptEngine;
     private readonly ILogger _logger;
 
     public event EventHandler<PipelineEventArgs>? OnPipelineStart;
@@ -17,9 +18,10 @@ public class PipelineEngine : IPipelineEngine
     public event EventHandler<StepEventArgs>? OnStepEnd;
     public event EventHandler<PipelineErrorEventArgs>? OnError;
 
-    public PipelineEngine(ModuleRegistry moduleRegistry, ILogger? logger = null)
+    public PipelineEngine(ModuleRegistry moduleRegistry, IScriptEngine? scriptEngine = null, ILogger? logger = null)
     {
         _moduleRegistry = moduleRegistry;
+        _scriptEngine = scriptEngine;
         _logger = logger ?? new InternalLogger();
     }
 
@@ -45,8 +47,25 @@ public class PipelineEngine : IPipelineEngine
 
                 try
                 {
-                    // Nota: El scripting (OnStepPreExecuteScript) se implementará en la Fase 6.
-                    // Por ahora, asumimos que siempre se ejecuta.
+                    // Lógica de Scripting (Fase 6)
+                    if (_scriptEngine != null && !string.IsNullOrWhiteSpace(step.OnStepPreExecuteScript))
+                    {
+                        var globals = new ScriptGlobals
+                        {
+                            Document = document,
+                            Batch = batch,
+                            Metadata = document.Metadata,
+                            Logger = _logger
+                        };
+
+                        await _scriptEngine.ExecuteAsync<object>(step.OnStepPreExecuteScript, globals);
+
+                        if (globals.SkipStep)
+                        {
+                            _logger.LogInfo($"Paso '{step.Name}' omitido por script.");
+                            continue;
+                        }
+                    }
 
                     var module = _moduleRegistry.CreateInstance(step.ModuleId);
                     if (module == null)
@@ -67,8 +86,6 @@ public class PipelineEngine : IPipelineEngine
 
                     if (stepResult.Status == Abstractions.Enums.DocumentStatus.Error)
                     {
-                        // Por ahora, detenemos el pipeline en caso de error en un paso.
-                        // En el futuro esto podría ser configurable por paso.
                         result.Success = false;
                         result.ErrorMessage = stepResult.ErrorMessage;
                         break;
@@ -91,8 +108,7 @@ public class PipelineEngine : IPipelineEngine
                 }
             }
 
-            // Actualizar el documento con los resultados
-            document.StepResults.AddRange(result.StepResults);
+            document.StepResults.AddRange(result.StepResults.Where(sr => !document.StepResults.Any(existing => existing.StepId == sr.StepId)));
             document.Status = result.Success ? Abstractions.Enums.DocumentStatus.Completed : Abstractions.Enums.DocumentStatus.Error;
         }
         catch (Exception ex)

@@ -4,6 +4,16 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) y este proyecto se adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0-fase06] - 2026-01-02
+
+### Añadido
+- **Arquitectura de Scripting (Roslyn)**: Integración de un potente motor de ejecución de código C# dinámico.
+    - Implementación de `RoslynScriptEngine` con **caché de compilación** concurrente para minimizar la sobrecarga en tiempo de ejecución.
+    - Definición de `ScriptGlobals` proporcionando acceso seguro a `Document`, `Batch`, `Metadata` y `Logger` dentro de los scripts.
+    - Integración en `PipelineEngine` para ejecutar lógica de "Pre-ejecución" en cada paso.
+- **Control de Flujo Dinámico**: Los scripts ahora pueden decidir si un paso debe ser omitido mediante la propiedad `SkipStep`.
+- **Tests de Scripting**: Suite `ScriptingTests.cs` validando la manipulación de datos y la orquestación condicional.
+
 ## [0.5.0-fase05] - 2026-01-02
 
 ### Añadido
