@@ -32,12 +32,26 @@
             </DockPanel>
         </materialDesign:ColorZone>
 
-        <!-- Contenido -->
-        <Grid Grid.Row="1">
-            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" 
-                       Style="{StaticResource MaterialDesignHeadline4TextBlock}" 
-                       Text="Bienvenido a FlexiAI" Opacity="0.5" />
-        </Grid>
+        <!-- Contenido principal con Drawer -->
+        <materialDesign:DrawerHost Grid.Row="1" IsLeftDrawerOpen="False">
+            <materialDesign:DrawerHost.LeftDrawerContent>
+                <StackPanel Width="240">
+                    <materialDesign:ColorZone Mode="PrimaryLight" Padding="16">
+                        <TextBlock Text="MENÚ" FontWeight="Bold" HorizontalAlignment="Center" />
+                    </materialDesign:ColorZone>
+                    <ListBox Margin="0,8">
+                        <ListBoxItem>Dashboard</ListBoxItem>
+                        <ListBoxItem>Configuración</ListBoxItem>
+                    </ListBox>
+                </StackPanel>
+            </materialDesign:DrawerHost.LeftDrawerContent>
+            
+            <Grid>
+                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" 
+                           Style="{StaticResource MaterialDesignHeadline4TextBlock}" 
+                           Text="Bienvenido a FlexiAI" Opacity="0.5" />
+            </Grid>
+        </materialDesign:DrawerHost>
 
         <!-- Barra de Estado -->
         <materialDesign:ColorZone Grid.Row="2" Mode="PrimaryLight" Padding="8">

@@ -20,6 +20,7 @@ public partial class App : Application
             {
                 // Servicios del Core
                 services.AddSingleton<ModuleRegistry>();
+                services.AddSingleton<ILogger, InternalLogger>();
                 services.AddSingleton<IScriptEngine, RoslynScriptEngine>();
                 services.AddSingleton<IPipelineEngine, PipelineEngine>();
                 
@@ -32,22 +33,34 @@ public partial class App : Application
             .Build();
     }
 
-    protected override async void OnStartup(StartupEventArgs e)
+    protected override void OnStartup(StartupEventArgs e)
     {
-        await AppHost!.StartAsync();
-
-        var mainWindow = AppHost.Services.GetRequiredService<MainWindow>();
-        mainWindow.DataContext = AppHost.Services.GetRequiredService<MainViewModel>();
-        mainWindow.Show();
-
         base.OnStartup(e);
+
+        try
+        {
+            AppHost!.Start();
+
+            var mainWindow = AppHost.Services.GetRequiredService<MainWindow>();
+            mainWindow.DataContext = AppHost.Services.GetRequiredService<MainViewModel>();
+            
+            this.MainWindow = mainWindow;
+            mainWindow.Show();
+        }
+        catch (Exception ex)
+        {
+            var innerMsg = ex.InnerException?.Message ?? "No hay detalles adicionales.";
+            MessageBox.Show($"Error fatal en el arranque: {ex.Message}\n\n{innerMsg}", "Error de Inicialización", MessageBoxButton.OK, MessageBoxImage.Error);
+            Shutdown();
+        }
     }
 
     protected override async void OnExit(ExitEventArgs e)
     {
-        using (AppHost)
+        if (AppHost != null)
         {
-            await AppHost!.StopAsync();
+            await AppHost.StopAsync();
+            AppHost.Dispose();
         }
 
         base.OnExit(e);
