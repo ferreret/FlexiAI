@@ -35,15 +35,15 @@ Crear la estructura inicial del proyecto WPF con la arquitectura de carpetas y p
 
 ### Tareas
 
-- [ ] **1.1** Crear solución Visual Studio `FlexiAI.sln`
-- [ ] **1.2** Crear proyecto principal WPF: `FlexiAI.App` (.NET 10)
-- [ ] **1.3** Crear proyecto de librerías core: `FlexiAI.Core`
-- [ ] **1.4** Crear proyecto de interfaces: `FlexiAI.Abstractions`
-- [ ] **1.5** Crear proyecto de infraestructura: `FlexiAI.Infrastructure`
-- [ ] **1.6** Crear proyecto de tests: `FlexiAI.Tests`
-- [ ] **1.7** Configurar referencias entre proyectos
-- [ ] **1.8** Añadir archivo `.gitignore` apropiado para .NET
-- [ ] **1.9** Configurar `Directory.Build.props` para propiedades comunes
+- [x] **1.1** Crear solución Visual Studio `FlexiAI.sln`
+- [x] **1.2** Crear proyecto principal WPF: `FlexiAI.App` (.NET 10)
+- [x] **1.3** Crear proyecto de librerías core: `FlexiAI.Core`
+- [x] **1.4** Crear proyecto de interfaces: `FlexiAI.Abstractions`
+- [x] **1.5** Crear proyecto de infraestructura: `FlexiAI.Infrastructure`
+- [x] **1.6** Crear proyecto de tests: `FlexiAI.Tests`
+- [x] **1.7** Configurar referencias entre proyectos
+- [x] **1.8** Añadir archivo `.gitignore` apropiado para .NET
+- [x] **1.9** Configurar `Directory.Build.props` para propiedades comunes
 
 ### Estructura de Carpetas Propuesta
 ```
@@ -60,9 +60,9 @@ FlexiAI/
 ```
 
 ### Verificación
-- [ ] La solución compila sin errores
-- [ ] Todos los proyectos están correctamente referenciados
-- [ ] Se puede ejecutar la aplicación WPF vacía
+- [x] La solución compila sin errores
+- [x] Todos los proyectos están correctamente referenciados
+- [x] Se puede ejecutar la aplicación WPF vacía
 
 ---
 
