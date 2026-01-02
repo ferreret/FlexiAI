@@ -1,5 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <ItemGroup>
+    <ProjectReference Include="..\FlexiAI.Core\FlexiAI.Core.csproj" />
+    <ProjectReference Include="..\FlexiAI.Infrastructure\FlexiAI.Infrastructure.csproj" />
+    <ProjectReference Include="..\FlexiAI.Abstractions\FlexiAI.Abstractions.csproj" />
+  </ItemGroup>
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
