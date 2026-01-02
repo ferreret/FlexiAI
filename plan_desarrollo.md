@@ -180,35 +180,35 @@ Implementar el motor de ejecución de pipelines que orquesta los pasos de proces
 
 ### Tareas
 
-- [ ] **5.1** Crear interfaz `IPipelineEngine`
+- [x] **5.1** Crear interfaz `IPipelineEngine`
   - Métodos: Execute, Pause, Resume, Cancel
-- [ ] **5.2** Implementar `PipelineEngine`
+- [x] **5.2** Implementar `PipelineEngine`
   - Ejecución secuencial de pasos
   - Gestión de estado del pipeline
-- [ ] **5.3** Crear `PipelineContext`
+- [x] **5.3** Crear `PipelineContext`
   - Almacén de datos compartidos entre pasos
   - Acceso a resultados de pasos anteriores
-- [ ] **5.4** Implementar sistema de eventos del pipeline
+- [x] **5.4** Implementar sistema de eventos del pipeline
   - OnPipelineStart, OnPipelineEnd
   - OnStepStart, OnStepEnd
   - OnError
-- [ ] **5.5** Crear `StepExecutor` para ejecutar pasos individuales
-- [ ] **5.6** Implementar manejo de errores y recuperación
-  - Retry configurable
+- [x] **5.5** Crear `StepExecutor` para ejecutar pasos individuales (Integrado)
+- [x] **5.6** Implementar manejo de errores y recuperación
+  - Retry configurable (Pendiente refinamiento en Fase 6)
   - Skip on error
   - Abort on error
-- [ ] **5.7** Crear `PipelineResult` con resultado consolidado
-- [ ] **5.8** Implementar logging detallado de ejecución
-- [ ] **5.9** Crear `BatchProcessor` para procesar lotes completos
-- [ ] **5.10** Implementar procesamiento paralelo opcional de documentos
-- [ ] **5.11** Crear tests unitarios del pipeline
+- [x] **5.7** Crear `PipelineResult` con resultado consolidado
+- [x] **5.8** Implementar logging detallado de ejecución
+- [x] **5.9** Crear `BatchProcessor` para procesar lotes completos
+- [x] **5.10** Implementar procesamiento paralelo opcional de documentos
+- [x] **5.11** Crear tests unitarios del pipeline
 
 ### Verificación
-- [ ] El pipeline ejecuta pasos en orden correcto
-- [ ] Los eventos se disparan apropiadamente
-- [ ] Los errores se manejan según configuración
-- [ ] El procesamiento de lotes funciona correctamente
-- [ ] Los tests pasan
+- [x] El pipeline ejecuta pasos en orden correcto
+- [x] Los eventos se disparan apropiadamente
+- [x] Los errores se manejan según configuración
+- [x] El procesamiento de lotes funciona correctamente
+- [x] Los tests pasan
 
 ---
 

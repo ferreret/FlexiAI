@@ -4,6 +4,17 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) y este proyecto se adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0-fase05] - 2026-01-02
+
+### Añadido
+- **Motor de Pipeline (PipelineEngine)**: Implementación de la lógica de orquestación secuencial de módulos de procesamiento.
+    - Sistema de eventos completo (`OnPipelineStart`, `OnStepEnd`, etc.) para seguimiento de ejecución.
+    - Manejo robusto de errores que detiene el flujo en caso de fallo crítico.
+    - Integración con el `ModuleRegistry` para la instanciación dinámica de plugins.
+- **Procesador de Lotes (BatchProcessor)**: Capacidad de procesar múltiples documentos secuencialmente o en paralelo (`Task.WhenAll`).
+- **Contexto de Ejecución**: `PipelineContext` y `PipelineResult` para gestionar el estado y reportar resultados detallados.
+- **Logging Interno**: Implementación de `InternalLogger` para depuración durante la ejecución del pipeline.
+
 ## [0.4.0-fase04] - 2026-01-02
 
 ### Añadido
